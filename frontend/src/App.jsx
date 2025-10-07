@@ -5,7 +5,7 @@ import AboutListing from "./components/AboutListing.jsx"
 import EditListing from "./components/EditListing.jsx"
 import CreateListing from "./components/CreateListing.jsx"
 
-
+import './App.css'
 
 
 function App() {
