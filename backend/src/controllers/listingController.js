@@ -14,12 +14,12 @@ const addListing = async (req, res) => {
     }
 
     const newListing = new Listing({
-      title: title,
-      description: description,
-      image: image,
+      title: title?.trim(),
+      description: description?.trim(),
+      image: image?.trim(),
       price: price,
-      location: location,
-      country: country,
+      location: location?.trim(),
+      country: country?.trim(),
     });
 
     await newListing.save();
@@ -28,7 +28,18 @@ const addListing = async (req, res) => {
       .status(httpStatus.CREATED)
       .json({ message: "Listing successfully created " });
   } catch (e) {
-    res.json({ message: `Someting went wrong ${e.message}` });
+    if (e.name === "ValidationError") {
+      const errors = Object.values(e.errors).map((err) => err.message);
+      return res.status(httpStatus.BAD_REQUEST).json({
+        message: "Validation failed",
+        errors: errors,
+      });
+    }
+
+    res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
+      message: "Something went wrong",
+      error: e.message,
+    });
   }
 };
 
@@ -64,10 +75,23 @@ const showListing = async (req, res) => {
 const updateListing = async (req, res) => {
   try {
     const { id } = req.params;
-    const listing = await Listing.findByIdAndUpdate(id, {...req.body}, {
-      new: true,
-      runValidators: true,
-    });
+
+    const updateData = { ...req.body };
+    if (updateData.title) updateData.title = updateData.title.trim();
+    if (updateData.description)
+      updateData.description = updateData.description.trim();
+    if (updateData.image) updateData.image = updateData.image.trim();
+    if (updateData.location) updateData.location = updateData.location.trim();
+    if (updateData.country) updateData.country = updateData.country.trim();
+
+    const listing = await Listing.findByIdAndUpdate(
+      id,
+      updateData,
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
 
     if (!listing) {
       return res
@@ -75,16 +99,23 @@ const updateListing = async (req, res) => {
         .json({ message: "Listing not found" });
     }
 
-    res
-      .status(httpStatus.OK)
-      .json({
-        message: "Listing update successfully ",
-        updatedListing: listing,
-      });
+    res.status(httpStatus.OK).json({
+      message: "Listing update successfully ",
+      updatedListing: listing,
+    });
   } catch (e) {
-    res
-      .status(httpStatus.INTERNAL_SERVER_ERROR)
-      .json({ message: "Error updating listing", error: e.message });
+    if (e.name === 'ValidationError') {
+      const errors = Object.values(e.errors).map(err => err.message);
+      return res.status(httpStatus.BAD_REQUEST).json({
+        message: "Validation failed",
+        errors: errors
+      });
+    }
+    
+    res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ 
+      message: "Error updating listing", 
+      error: e.message 
+    });
   }
 };
 

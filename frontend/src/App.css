@@ -3,6 +3,16 @@
   font-optical-sizing: auto;
 }
 
+/* Add padding to body to prevent content hiding behind fixed navbar */
+body {
+  padding-top: 8rem;
+  transition: padding-top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body.about-listing-page {
+  padding-top: 0 !important;
+}
+
 /* Navbar Styles */
 .search-container {
   display: flex;
@@ -11,14 +21,14 @@
   border-radius: 50px;
   padding: 5px;
   background: white;
-  max-width: 400px;
+  max-width: 450px;
   width: 100%;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Changed to all + better easing */
 }
 
 .search-container-scrolled {
-  max-width: 300px;
+  max-width: 350px;
   transform: scale(0.95); /* Added subtle scale effect */
 }
 
@@ -73,7 +83,8 @@
 
 .navbar-custom {
   height: 8rem;
-  background-color: #faf9fb;
+  /* background-color: #faf9fb; */
+  background-color: #ffffff;
   position: fixed;
   top: 0;
   width: 100%;
@@ -86,13 +97,107 @@
   height: 6rem;
   /* box-shadow: 0 4px 20px rgba(0,0,0,0.15); Enhanced shadow when scrolled */
 }
-
-/* Add padding to body to prevent content hiding behind fixed navbar */
-body {
-  padding-top: 8rem;
-  transition: padding-top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+.about-style .container-fluid {
+  padding: 0 2rem;
 }
 
-body.scrolled {
-  padding-top: 6rem;
+
+/* Navbar style end  */
+
+
+
+
+
+
+
+/* Listing page style */
+
+.hover-shadow {
+  transition: all 0.3s ease;
 }
+
+.hover-shadow:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+.card-img-top {
+  transition: transform 0.3s ease;
+}
+
+.hover-shadow:hover .card-img-top {
+  transform: scale(1.03);
+}
+
+/* Hover over card
+    ↓
+Card moves up 5px + gets shadow (smoothly over 0.3s)
+    ↓
+Image inside card scales to 1.03x (smoothly over 0.3s) */
+
+/* Listing page style end */
+
+/* About listing style */
+
+.specific-listing {
+  padding: 0 9rem 0 9rem;
+  margin-top: 2.5rem;
+  margin-bottom: 5rem;
+}
+
+.btn-outline-lavender {
+  border: 1px solid #9181e3;
+  background-color: #fff;
+  color: #9181e3;
+}
+
+.btn-outline-lavender:hover {
+  background-color: #9181e3;
+  color: white;
+}
+
+.btn-lavender {
+  background-color: #9181e3;
+  color: white;
+}
+
+.btn-lavender:hover {
+  background-color: #fff;
+  color: #9181e3;
+  border: 1px solid #9181e3;
+  box-shadow: #433c69;
+
+  transform: scale(1.03);
+  transition: all 0.5s ease-out;
+}
+
+.btn-transform:hover {
+  transition: all 0.3s ease-out;
+  transform: translateY(-2px);
+  box-shadow: 0 1px 5px rgba(85, 71, 166, 0.4);
+}
+
+/* Navbar about style */
+.about-style {
+  height: 6rem; /* Smaller height */
+  background-color: #ffffff;
+  position: static !important; /* Not fixed */
+  padding: 0 9.5rem 0 9.5rem; /* Padding from left and right */
+  box-shadow: 1px 1px 5px rgba(43, 31, 103, 0.1);
+}
+
+/* About listing style end */
+
+/* edit listing */
+.form-control:hover {
+  box-shadow: 0 1px 5px rgba(43, 31, 103, 0.1);
+}
+
+.form-control:focus {
+  box-shadow: 0 1px 5px rgba(85, 71, 166, 0.4);
+  border-color: rgb(186, 173, 255);
+  outline: 0;
+  transform: translateY(-2px); /* Adjust pixels as needed */
+}
+/* edit listing end */
+

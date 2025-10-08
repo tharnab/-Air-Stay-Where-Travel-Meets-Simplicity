@@ -8,18 +8,14 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setisScrolled(window.scrollY>1);
+      setisScrolled(window.scrollY>70);
     }
 
-    if (isScrolled) {
-      document.body.classList.add('scrolled');
-    } else {
-      document.body.classList.remove('scrolled');
-    }
+    
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [])
+  },)
 
   return (
     <nav className={`navbar navbar-expand-lg navbar-custom  ${isScrolled? 'handle-scroll':''} `} >
