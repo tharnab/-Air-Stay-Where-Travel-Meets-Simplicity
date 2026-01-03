@@ -37,17 +37,20 @@ function Listings() {
                     className="card-img-top"
                     style={{
                       objectFit: "cover",
-                      height: "24rem",
+                      height: "25rem",
                       width: '100%',
                       borderRadius: "30px 30px 0 0",
                     }}
                     alt="listing image"
                   />
-                  <div className="card-body p-3">
-                    <h5 className=" mb-0" style={{ color: "#433c69", fontWeight: 500 }}>
+                  <div className="card-body p-2">
+                    <div className="ps-3 pt-1">
+                      <h5 className=" mb-0" style={{ color: "#433c69", fontWeight: 500 }}>
                       {listing.title}
                     </h5>
                     <p style={{fontWeight: '450'}}>₹ {listing.price ? listing.price.toLocaleString('en-IN'): '0'}/-</p>
+                    </div>
+                    
                   </div>
                 </div>
               </Link>

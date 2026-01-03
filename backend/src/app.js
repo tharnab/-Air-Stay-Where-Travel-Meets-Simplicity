@@ -4,6 +4,8 @@ import mongoose from "mongoose";
 import "dotenv/config";
 
 import listingRoutes from './routes/listingRoutes.js'
+import reviewRouter from "./routes/reviewRoutes.js"
+
 const app = express();
 
 app.set("port", process.env.PORT || 8000);
@@ -14,10 +16,12 @@ app.use(express.urlencoded({ limit: "40kb", extended: true }));
 
 //routes
 app.use('/api/v1/listings', listingRoutes);
+app.use('/api/v1/listings/:id/reviews', reviewRouter);
 
 
 app.get('/home', (req, res) => {
     res.json({ name : "Arnab Chakraborty "})
+    console.log("Hi a")
 })
 
 const start = async () => {
